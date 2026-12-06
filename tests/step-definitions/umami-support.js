@@ -172,7 +172,11 @@ async function signIn(world, username, secret) {
   await page.locator('[data-test="button-submit"]').click();
   const left = await until(() => !/^\/login\/?$/.test(new URL(page.url()).pathname), WAIT.form);
   // The app stores its token as it leaves the sign-in page: waited for, so the next step finds the browser signed in.
-  if (left) await until(() => noteToken(world), WAIT.element);
+  if (left) {
+    await until(() => noteToken(world), WAIT.element);
+    // And the app has drawn its signed-in frame (its profile menu): the sign-in is done, not half-way.
+    await profileButton(world).waitFor({ state: 'visible', timeout: WAIT.element }).catch(() => {});
+  }
   if (!left) {
     const said = (await text(page.locator('body'))).match(/Incorrect username and\/or password\.?|Required/i);
     throw failure(page, `The web analytics did not sign "${username}" in: ${said ? said[0] : 'the sign-in page came back'}.`, {

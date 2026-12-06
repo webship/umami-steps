@@ -117,7 +117,7 @@ Then(/^the web analytics should refuse "([^"]+)" with a wrong password$/, async 
 Then(/^the web analytics' sign-in should be kept safe for its scheme$/, async function () {
   const page = this.page;
   const https = new URL(h.base(this)).protocol === 'https:';
-  const token = await h.noteToken(this);
+  const token = await h.until(() => h.noteToken(this), 5000);
   if (!token) throw h.failure(page, 'The web analytics keeps no sign-in token.', { hint: 'Sign in first: the token comes with a sign-in.' });
   const raw = token.replace(/^"|"$/g, '');
   const wrong = [];
