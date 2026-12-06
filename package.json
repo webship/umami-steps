@@ -1,0 +1,71 @@
+{
+  "name": "@webship-js/umami-steps",
+  "version": "2.0.0",
+  "description": "Cucumber step definitions for Umami, a plugin for webship-js (Playwright and Cucumber): steps for privacy-friendly web analytics — signing in as the admin or a user the scenario made, a sign-in refused, the sign-in token kept safe for the scheme, users and their roles, websites added, renamed, their tracking code and deleted, page views sent the way its tracker sends them (to the app itself only), the views, visitors, pages and referrers its overview counts, and no request outside the app — every website and user a scenario makes removed at its end, and every password and token kept out of messages, failures and reports.",
+  "main": "tests/step-definitions/umami-support.js",
+  "files": [
+    "tests/step-definitions/",
+    "tests/features/",
+    "demo/",
+    "assets/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "cucumber-js --config cucumber.js",
+    "test:dry": "cucumber-js --config cucumber.js --dry-run",
+    "test:examples": "node tests/check-examples.js",
+    "test:paths": "node tests/check-paths.js",
+    "test:must-fail": "node tests/check-must-fail.js",
+    "test:chromium": "BROWSER=chromium cucumber-js --config cucumber.js",
+    "test:firefox": "BROWSER=firefox cucumber-js --config cucumber.js",
+    "test:webkit": "BROWSER=webkit cucumber-js --config cucumber.js",
+    "test:headed": "HEADLESS=false cucumber-js --config cucumber.js",
+    "generate-reports": "generate-reports",
+    "test:fast": "SLOW_MO=0 cucumber-js --config cucumber.js",
+    "demo:build": "bash .github/scripts/build-demo.sh",
+    "demo:remove": "bash .github/scripts/remove-demo.sh",
+    "test:secrets": "node tests/check-secrets.js"
+  },
+  "keywords": [
+    "webship-js",
+    "umami",
+    "analytics",
+    "web-analytics",
+    "privacy",
+    "nextjs",
+    "cucumber",
+    "cucumber-js",
+    "playwright",
+    "bdd",
+    "testing",
+    "e2e",
+    "gherkin"
+  ],
+  "author": "Webship.co",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webship/umami-steps.git"
+  },
+  "bugs": {
+    "url": "https://github.com/webship/umami-steps/issues"
+  },
+  "homepage": "https://github.com/webship/umami-steps#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">= 24.0"
+  },
+  "peerDependencies": {
+    "webship-js": "^2.0.20"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.0",
+    "webship-js": "^2.0.20"
+  },
+  "overrides": {
+    "@cucumber/cucumber": "^12"
+  }
+}
