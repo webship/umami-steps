@@ -9,6 +9,7 @@ Feature: Websites in the web analytics
   Scenario: A website added, renamed, and deleted
     When I add the website "Garden Club" for the domain "garden.example"
     Then the web analytics should list the website "Garden Club"
+    And the website "Garden Club" should show its icon
     And the tracking code of the website "Garden Club" should load the tracker
     When I change the name of the website "Garden Club" to "Garden Club News"
     Then the web analytics should list the website "Garden Club News"

@@ -47,6 +47,12 @@ Feature: Assertions that must fail on the demo app
     Given I am signed in to the web analytics as its admin
     Then the referrers of the website "Allotment Society" should list "nowhere.example"
 
+  Scenario: A broken icon
+    Fails with: The icon of "Allotment Society" is a broken image
+    Given I am signed in to the web analytics as its admin
+    And the URL "**/favicon-32x32.png" returns status 404 with body "gone"
+    Then the website "Allotment Society" should show its icon
+
   Scenario: An outside request
     Fails with: The browser asked for an address outside the web analytics
     Given the URL "http://outside.invalid/**" returns status 200 with body "made up"

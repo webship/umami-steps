@@ -8,7 +8,8 @@ Feature: The demo website's statistics
     Given I am signed in to the web analytics as its admin
 
   Scenario: The overview of the demo website
-    Then the website "Allotment Society" should count at least 9 views
+    Then the website "Allotment Society" should show its icon
+    And the website "Allotment Society" should count at least 9 views
     And the pages of the website "Allotment Society" should list "/events/spring-meeting" with 1 visitor
     And the referrers of the website "Allotment Society" should list "search.example"
     And the referrers of the website "Allotment Society" should list "news.example"

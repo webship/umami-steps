@@ -18,6 +18,7 @@ keep every password and its sign-in token out of their words, their messages, th
   settings, their tracking code (the app's tracker, the website's id), deleted with the word DELETE typed as the app asks;
 - **page views:** sent the way the app's tracker sends them (its /api/send, a made-up visitor each), to the app's own
   address only;
+- **icons:** a website's icon drawn beside its name, from the app itself;
 - **stats:** the views, visitors and visits of a website's overview, its Pages table, its referrers, and the overview
   filtered by a path;
 - **the app as a whole:** no request of the browser anywhere but the app.
@@ -132,11 +133,12 @@ All in `worldParameters.webAnalytics` of `cucumber.js`:
 - `Then the web analytics should offer "<button>"` / `should not offer`
 - `Then the web analytics should make no outside requests`
 
-### `umami-websites.steps.js` (10)
+### `umami-websites.steps.js` (11)
 
 - `When I add the website "<name>" for the domain "<domain>"`
 - `Then the web analytics should list the website "<name>"` / `should not list`
 - `When I change the name of the website "<name>" to "<new>"` (or `the domain`)
+- `Then the website "<name>" should show its icon` (drawn, and from the app itself)
 - `Then the tracking code of the website "<name>" should load the tracker`
 - `When I delete the website "<name>"`
 - `When I send page views of "<path>" and "<path>" to the website "<name>"`

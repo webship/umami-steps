@@ -30,8 +30,9 @@ rm -rf "${DIR}" ; mkdir -p "${DIR}" ; chmod 700 "${DIR}"
     echo "TWO_FACTOR_ENCRYPTION_KEY=$(openssl rand -hex 32)"
     # No outside request: no telemetry, no update check.
     echo 'DISABLE_TELEMETRY=1' ; echo 'DISABLE_UPDATES=1'
-    # Its websites' icons from the app itself, not from a favicon service elsewhere.
-    echo 'FAVICON_URL=/favicon.ico' ; } > "${DIR}/umami.env" )
+    # Its websites' icons from the app itself, not from a favicon service elsewhere: its PNG icon (the browser draws no
+    # image from /favicon.ico there).
+    echo 'FAVICON_URL=/favicon-32x32.png' ; } > "${DIR}/umami.env" )
 docker network create "${NET}" > /dev/null || exit 1
 docker run -d --name "${NAME}-db" --network "${NET}" --network-alias db --memory 384m --memory-swap 384m \
   --env-file "${DIR}/db.env" "${PG}" > /dev/null || exit 1

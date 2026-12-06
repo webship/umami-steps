@@ -142,6 +142,31 @@ Then(/^the web analytics should (not )?list the website "([^"]+)"$/, async funct
 });
 
 /**
+ * The website list shows the website's icon beside its name: an image from the app's own address that the browser has
+ * drawn (it loaded, and it has a size), not a broken one and not one from elsewhere.
+ *
+ * Example #1: Then the website "Allotment Society" should show its icon
+ * Example #2: And the website "Garden Club" should show its icon
+ * Example #3: Then the website "Seed Swap" should show its icon
+ * Example #4: And the website "Plot Exchange" should show its icon
+ * Example #5: * the website "Harvest Fair" should show its icon
+ *
+ * Fails with: The icon of "Allotment Society" is a broken image
+ * Hint: Point the app's FAVICON_URL at an icon the browser draws: its /favicon-32x32.png.
+ */
+Then(/^the website "([^"]+)" should show its icon$/, async function (name) {
+  const page = await websiteList(this);
+  const img = websiteRow(page, name).first().locator('img').first();
+  if (!(await h.until(async () => (await img.count()) > 0))) throw h.failure(page, `The website list shows no icon beside "${name}".`, { hint: 'Check the website\'s name.' });
+  const own = new URL(h.base(this)).origin;
+  const state = async () => img.evaluate((el) => ({ src: el.currentSrc || el.src, complete: el.complete, width: el.naturalWidth }));
+  const drawn = await h.until(async () => { const s = await state(); return s.complete && s.width > 0; });
+  const s = await state();
+  if (new URL(s.src, own).origin !== own) throw h.failure(page, `The icon of "${name}" comes from ${new URL(s.src, own).origin}, not from the web analytics itself.`, { hint: 'Set the app\'s FAVICON_URL to an icon of its own (its /favicon-32x32.png).' });
+  if (!drawn) throw h.failure(page, `The icon of "${name}" is a broken image (${new URL(s.src, own).pathname} drew nothing).`, { hint: 'Point the app\'s FAVICON_URL at an icon the browser draws: its /favicon-32x32.png.' });
+});
+
+/**
  * Change a website's name or its domain in its settings (typed, then "Save"); the step waits until the app says it
  * saved. A website renamed keeps being removed at the scenario's end when the scenario added it.
  *
