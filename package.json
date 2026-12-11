@@ -1,6 +1,6 @@
 {
   "name": "@webship-js/umami-steps",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Cucumber step definitions for Umami, a plugin for webship-js (Playwright and Cucumber): steps for privacy-friendly web analytics — signing in as the admin or a user the scenario made, a sign-in refused, the sign-in token kept safe for the scheme, users and their roles, websites added, renamed, their tracking code and deleted, page views sent the way its tracker sends them (to the app itself only), the views, visitors, pages and referrers its overview counts, and no request outside the app — every website and user a scenario makes removed at its end, and every password and token kept out of messages, failures and reports.",
   "main": "tests/step-definitions/umami-support.js",
   "files": [
