@@ -374,6 +374,13 @@ After(async function () {
   if (this.waKnownErrors && this.attach) this.attach(`The sign-in page's /api/auth/verify 401 before a sign-in, let through: ${this.waKnownErrors}.`, 'text/plain');
 });
 
+// The steps this pack shares with the packs of other web analytics systems run this pack's implementation when the
+// site is this system: its heartbeat answers 200 at /api/heartbeat (web-analytics-shared.js).
+require('./web-analytics-shared').sharedSystem('umami', async (world, address) => {
+  const response = await world.context.request.get(`${address}/api/heartbeat`, { failOnStatusCode: false, timeout: 10000 });
+  return response.status() === 200;
+});
+
 module.exports = {
   WAIT, TOKEN_KEY, settings, base, adminPassword, newPassword, hide, escape, names, until, text, noteToken, signIn,
   signOut, profileButton, api, visitorRequests, apiGet, apiSend, websitesNamed, oneWebsite, usersNamed, redactErrors, go, failure, friendly,

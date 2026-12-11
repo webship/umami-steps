@@ -4,6 +4,7 @@
 // (through the admin's own dialog, removed at its end), and no request anywhere but the app.
 
 const { Given, When, Then } = require('@cucumber/cucumber');
+const shared = require('./web-analytics-shared').sharedKeywords('umami', require('@cucumber/cucumber'));
 const h = require('./umami-support');
 
 /**
@@ -41,6 +42,10 @@ Given(/^(?:I am|we are) signed in to the web analytics as "([^"]+)"$/, async fun
   await h.signIn(this, name, password);
 });
 
+// Shared with the other web analytics packs: registered once for all of them, and run for the system the
+// site is (web-analytics-shared.js).
+{
+const { When } = shared;
 /**
  * Sign out of the web analytics: the profile menu's "Logout"; the step waits until the sign-in page answers.
  *
@@ -54,7 +59,12 @@ Given(/^(?:I am|we are) signed in to the web analytics as "([^"]+)"$/, async fun
 When(/^(?:I|we) sign out of the web analytics$/, async function () {
   if (!(await h.signOut(this))) throw h.failure(this.page, 'Nobody is signed in to the web analytics: there is no profile menu to sign out from.', { hint: 'Sign in first.' });
 });
+}
 
+// Shared with the other web analytics packs: registered once for all of them, and run for the system the
+// site is (web-analytics-shared.js).
+{
+const { Then } = shared;
 /**
  * The browser is signed out: it holds no sign-in token (the app's "umami.auth" in localStorage is gone), and the app's
  * website list sends it to the sign-in page.
@@ -75,7 +85,12 @@ Then(/^(?:I|we) should be signed out of the web analytics$/, async function () {
   const out = !token && await h.until(() => /^\/login\/?$/.test(new URL(page.url()).pathname));
   if (!out) throw h.failure(page, `The web analytics still has a signed-in browser${token ? ' (its sign-in token is still kept)' : ''}`, { hint: 'Sign out first: "When I sign out of the web analytics" (the app clears its token then).' });
 });
+}
 
+// Shared with the other web analytics packs: registered once for all of them, and run for the system the
+// site is (web-analytics-shared.js).
+{
+const { Then } = shared;
 /**
  * The web analytics refuses to sign in a user with a wrong password: its sign-in page stays, says "Incorrect username
  * and/or password.", and the browser holds no token. The wrong password is made by the step (never a real one).
@@ -98,6 +113,7 @@ Then(/^the web analytics should refuse "([^"]+)" with a wrong password$/, async 
   if (!refused) throw h.failure(page, `The web analytics did not refuse "${name}" with a wrong password, as it should.`, { hint: 'The sign-in page says "Incorrect username and/or password." for a wrong one.' });
   if (await h.noteToken(this)) throw h.failure(page, 'The web analytics refused the sign-in, yet the browser holds a sign-in token.', { hint: 'A refused sign-in must leave no token.' });
 });
+}
 
 /**
  * The web analytics keeps its sign-in safe for the page's scheme, as it really keeps it: its token in the browser's
@@ -189,6 +205,10 @@ Then(/^the web analytics should list the user "([^"]+)" as "(Admin|User|View onl
   if (!ok) throw h.failure(page, `The web analytics does not list the user "${name}" as "${role}"`, { hint: 'Check the user\'s name and role on its Users page (the admin\'s).' });
 });
 
+// Shared with the other web analytics packs: registered once for all of them, and run for the system the
+// site is (web-analytics-shared.js).
+{
+const { Then } = shared;
 /**
  * No request of the browser went anywhere but the web analytics' own address during the scenario (no favicon service,
  * no telemetry, no font or script elsewhere).
@@ -209,7 +229,12 @@ Then(/^the web analytics should make no outside requests$/, async function () {
     throw h.failure(this.page, `The browser asked for an address outside the web analytics: ${outside.slice(0, 5).map((u) => h.hide(this, u)).join(', ')}`, { hint: 'Set the app\'s FAVICON_URL to its own icon, and turn its telemetry and update check off.' });
   }
 });
+}
 
+// Shared with the other web analytics packs: registered once for all of them, and run for the system the
+// site is (web-analytics-shared.js).
+{
+const { Then } = shared;
 /**
  * The web analytics offers (or does not offer) a button of this name on its website list to the signed-in user: what a
  * user's role lets it do ("Add website" for a user who may add websites, not for a view-only one).
@@ -236,3 +261,4 @@ Then(/^the web analytics should (not )?offer "([^"]+)"$/, async function (not, l
     throw h.failure(page, `The web analytics does not offer "${label}"`, { hint: 'The signed-in user\'s role does not let it, or the label differs.' });
   }
 });
+}

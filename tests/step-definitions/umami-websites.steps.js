@@ -5,6 +5,7 @@
 // the app's own address only), and the stats the app shows for a website.
 
 const { When, Then } = require('@cucumber/cucumber');
+const shared = require('./web-analytics-shared').sharedKeywords('umami', require('@cucumber/cucumber'));
 const h = require('./umami-support');
 
 /** The website list, opened and waited for until its table shows. */
@@ -92,6 +93,10 @@ async function settled(read, budget = h.WAIT.element) {
   return last === undefined ? null : last;
 }
 
+// Shared with the other web analytics packs: registered once for all of them, and run for the system the
+// site is (web-analytics-shared.js).
+{
+const { When } = shared;
 /**
  * Add a website through the app's own "Add website" dialog (its name and its domain); the step waits until the list
  * shows it. The scenario removes it at its end (by its exact name).
@@ -117,7 +122,12 @@ When(/^(?:I|we) add the website "([^"]+)" for the domain "([^"]+)"$/, async func
   const shown = await h.until(async () => (await websiteRow(page, name).count()) > 0);
   if (!shown) throw h.failure(page, `The web analytics did not add the website "${name}": ${(await h.text(dialog)).slice(0, 160) || 'its list does not show it'}.`, { hint: 'Check the dialog\'s message (a domain the app does not take).' });
 });
+}
 
+// Shared with the other web analytics packs: registered once for all of them, and run for the system the
+// site is (web-analytics-shared.js).
+{
+const { Then } = shared;
 /**
  * The website list shows (or does not show) the website of this exact name.
  *
@@ -140,6 +150,7 @@ Then(/^the web analytics should (not )?list the website "([^"]+)"$/, async funct
     throw h.failure(page, `The web analytics does not list the website "${name}"`, { hint: 'Check the website\'s name, and that the signed-in user may see it.' });
   }
 });
+}
 
 /**
  * The website list shows the website's icon beside its name: an image from the app's own address that the browser has
@@ -186,6 +197,10 @@ When(/^(?:I|we) change the (name|domain) of the website "([^"]+)" to "([^"]+)"$/
   if (what === 'name' && this.waWebsites.includes(name)) this.waWebsites.push(value);
 });
 
+// Shared with the other web analytics packs: registered once for all of them, and run for the system the
+// site is (web-analytics-shared.js).
+{
+const { Then } = shared;
 /**
  * A website's tracking code (its settings) loads the app's tracker script from the app's own address and names the
  * website's id.
@@ -204,7 +219,12 @@ Then(/^the tracking code of the website "([^"]+)" should load the tracker$/, asy
   const ok = /\/script\.js$/.test(src) && new URL(src, h.base(this)).origin === new URL(h.base(this)).origin && code.includes(`data-website-id="${site.id}"`);
   if (!ok) throw h.failure(page, `The tracking code of "${name}" does not load the tracker from the app with the website's id: ${code.slice(0, 160)}`, { hint: 'The app writes its address into the code: check its address (and APP_URL behind a proxy).' });
 });
+}
 
+// Shared with the other web analytics packs: registered once for all of them, and run for the system the
+// site is (web-analytics-shared.js).
+{
+const { When } = shared;
 /**
  * Delete a website from its settings: "Delete", the word DELETE typed as the app asks, and confirmed; the step waits
  * until the website list answers without it. Only the website of this exact name, and only when one has it.
@@ -227,6 +247,7 @@ When(/^(?:I|we) delete the website "([^"]+)"$/, async function (name) {
   if (!gone) throw h.failure(page, `The web analytics still has the website "${name}".`, { hint: 'Check that the signed-in user may delete it.' });
   this.waWebsites = this.waWebsites.filter((n) => n.toLowerCase() !== name.toLowerCase());
 });
+}
 
 // Made-up visitors for the tracker step: each a browser of its own (its user agent), so the app counts them apart.
 const VISITORS = ['en-GB 1920x1080', 'en-US 1366x768', 'de-DE 390x844', 'fr-FR 1440x900', 'es-ES 1280x800'];
