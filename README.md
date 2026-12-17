@@ -1,5 +1,9 @@
 # umami-steps
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/umami-steps) · [GitHub](https://github.com/webship/umami-steps) · [Issues](https://github.com/webship/umami-steps/issues) · [Releases](https://github.com/webship/umami-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/umami-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 <p align="center"><img src="https://raw.githubusercontent.com/webship/umami-steps/2.0.x/assets/logo.svg" alt="Umami logo: this pack supports Umami" width="96"></p>
 
 Cucumber step definitions for Umami, for [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser
@@ -39,7 +43,7 @@ No step phrase names the platform: a scenario reads `When I add the website "Gar
 ## Install
 
 ```bash
-npm install --save-dev @webship-js/umami-steps
+npm install --save-dev webship-js @webship-js/umami-steps
 ```
 
 List its step definitions in `cucumber.js`, after webship-js's own, and tell it the admin and where its password is:
@@ -58,6 +62,8 @@ worldParameters: {
   },
 },
 ```
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-umami`](https://webship.co/docs/webship-workspace/1.0.x/plugins/umami) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-umami#install).
 
 ## Quick start
 
@@ -107,6 +113,17 @@ not add a website, a website added, given its tracking code, renamed and deleted
 counted, the demo website's overview and its Pages table filtered by a path. Run twice, it passes twice: what a
 scenario makes is removed at its end. The scenarios tagged `@demo` read the demo's own website; the others hold on any
 app, a new one too (the Webship Workspace's plugin proves it so).
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Umami (the build makes them with its own tools).
+
+| User | Role in Umami | What they can do |
+| --- | --- | --- |
+| `admin` | admin | Everything, users |
+| `viewer` | view-only | Views website stats |
+
+Roles as Umami documents them: https://docs.umami.is/docs/add-a-user
 
 ## Settings
 
